@@ -1,0 +1,20 @@
+Long Haul 3.0  /  Dedicated convoy host
+
+The same Windows or Linux executable includes the host. Run it from a terminal as a regular user. Do not run the desktop game in the same data directory as the server.
+
+Linux:   ./LongHaul.x86_64 --headless -- --dedicated
+Windows: LongHaul.exe --headless -- --dedicated
+
+The server listens on the local machine only (127.0.0.1 TCP 26782). For a local check, enter ws://127.0.0.1:26782 in Convoy on that machine and press Online. Normal LAN mode uses ENet instead and does not need this server.
+
+For remote drivers, provide a domain, a TLS certificate and a WebSocket-capable reverse proxy on the host. Example Caddyfile after pointing your domain at the host and replacing the example name:
+
+convoy.example.org {
+    reverse_proxy 127.0.0.1:26782
+}
+
+Configure TLS and connection limits on the proxy, restrict access to trusted players and use the exact same wss:// address on each reconnect. No public endpoint, certificate or hosting is bundled. Use a private group; this is not a hardened public matchmaking service.
+
+Select the same route before entering. Up to six drivers per route, 24 connections total. The server accepts steering, pedals, direction and pause inputs. It simulates each player's rig, traffic, violations and delivery fee, and returns states at 20 Hz. Other player rigs are visible but non-colliding. AI, pauses and signals run per driver; they are not one synchronized traffic world. Connections do not resume unfinished trips. No cloud fleet management.
+
+The client creates a random identity secret per endpoint in its Godot user data directory (identity-*). Keep it private. A different device, URL or cleared app data creates a different profile. Server files driver-*.cfg store completed jobs and cash. Back up this directory; there is no password reset or recovery service. Server operators can see connections and have access to account state. Only connect to a server you trust.

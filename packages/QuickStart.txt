@@ -1,0 +1,33 @@
+LONG HAUL   /   3.0   /   Fleet edition
+
+Windows x64: Extract the ZIP and run LongHaul.exe. The EXE is unsigned.
+Linux x64: Extract the ZIP and run chmod +x LongHaul.x86_64 then ./LongHaul.x86_64
+Android ARM: Open LongHaul-Android.apk on the device. It is self-signed for direct installation, not a Play Store release.
+
+Select Prev or Next to browse the nine jobs. Tap Depart to cycle through afternoon, sunset, night and dawn. Tap Clear to select changing showers. Start haul begins at rest in drive. No automatic steering or throttle. Hold Gas to accelerate; releasing it lets the truck coast. The wheel returns to center when released; you must steer to follow bends. Trucks drive on the left in East Africa and on the right in the US. Avoid traffic and the shoulder. Stop in the green delivery area to avoid a penalty. The balance is saved locally on each device.
+
+The top center panel shows the next 180 meters and the simulated local time. Look for the distance to the next stop line. Brake earlier in showers. Crossing on red costs $100. Use the cab mirror and chase view to check the trailer on bends and in reverse.
+
+KENYA: Slow to about 25 km/h before the island. Follow the left curve to the through exit. The left fork at the Soko sign takes you through the market before rejoining the main road. The right fork stays on the highway. Cross streets with traffic lights are not selectable exits. These are illustrative urban districts on compressed corridors, not surveyed cities or an open road network.
+
+FUEL AND WORKSHOP: Your current truck carries its own fuel and wear across local hauls. Pull over on the green strip at the station (45% of each route), stop completely and tap Fill or press F. Diesel is $1.38/L rounded up per purchase. If below 5 L and stranded, stop and use the emergency option ($35 added to debt for 15 L). The Company screen also sells diesel and repairs. Wear reduces power. The contract deducts collision penalties, red lights and overshoots, not a second fuel charge.
+
+COMPANY: Your first tractor is included. Complete jobs or borrow $15,000; $16,500 is repayable, up to $650 automatically after each job. Add a garage bay, browse the dealer and buy a spare truck. Recruit a driver to earn additional income with each delivery after wages, fuel and wear. Staff stop at 90% wear. Swap trucks to service them; drivers move to the previously active vehicle. The ledger shows transactions. Career data lives in user://haul3.cfg and imports the previous balance on first launch.
+
+PERFORMANCE: Choose Company > Graphics to switch between High and Eco. Eco defaults on mobile. Pause on a route, select Benchmark, then drive for 300 rendered frames. Pause again to read average FPS and the 95th percentile frame time. The result and graphics adapter are also written to user://benchmark.txt.
+
+W / Up: accelerate. S / Down: brake. A / D or arrows: steer.
+Space: firm brake. R: switch drive / reverse only while stopped with Gas released, then use Gas. C: cab / chase / windshield.
+M: satellite map. Esc: pause / resume. Touch controls work in landscape.
+
+LAN: all players need version 3.0 and the same trusted local network. One player selects Convoy > Host. Up to five others select Convoy, type the host's local IPv4 address and choose Join. Allow UDP 26781 on the host's private network. Wait for connection, select the same job and start together. Tractor positions and tractor/trailer headings are shared. Traffic, weather, scores and pauses are local.
+
+ONLINE: Select the job first. In Convoy enter a trusted self-hosted wss:// address and choose Online. This joins immediately with a standard truck and full tank. Online job count and cash are server-side, separate from your local career. There is no public service included. See Server.txt for setup.
+
+The game uses actual 3D models. Each corridor is compressed and smoothed from route data. Scenery and signal locations are illustrative, not surveyed. Cross streets are for traffic, not alternate destinations. Map markers follow real route traces based on fractional progress. Internet is optional for satellite imagery. Map tiles are requested from Esri when the map opens; no device GPS is used.
+
+The simulation uses analytical wheel contacts and damped spring loads, not a full rigid-body tire model. Traffic uses lane following and scripted cross traffic. Drivers and dealership transactions use a management screen, not walkable 3D offices.
+
+Routes: OSRM and © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright
+Imagery: Esri, Maxar, Earthstar Geographics and the GIS User Community.
+Godot 4.4.1: https://godotengine.org/license/ . See included Godot license and third-party notices. Font license: OFL.txt.

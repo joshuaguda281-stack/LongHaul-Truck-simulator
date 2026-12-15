@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://drive.gd" id="1"]
+
+[node name="Drive" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Driver" type="Camera3D" parent="."]
+near = 0.03
+far = 465.0
+fov = 63.0
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+directional_shadow_max_distance = 100.0
+directional_shadow_mode = 1
+
+[node name="Landscape" type="WorldEnvironment" parent="."]
+
+[node name="Mirror" type="SubViewport" parent="."]
+size = Vector2i(288, 180)
+render_target_update_mode = 0
+
+[node name="Rear" type="Camera3D" parent="Mirror"]
+current = true
+fov = 52.0
+far = 150.0

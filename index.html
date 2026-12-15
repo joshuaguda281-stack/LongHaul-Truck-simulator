@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Long Haul • Truck Simulator</title>
+  <link rel="preload" href="/kenya.jpg" as="image">
+</head>
+<body>
+  <main id="home">
+    <div id="landscape"></div>
+    <header>
+      <button id="profile" data-action="career" title="Career"><img src="/driver.jpg" alt=""><span><strong id="rank"></strong><small id="level"></small><progress id="xp" max="500"></progress></span></button>
+      <div id="cash"></div><button data-action="sound" title="Sound"></button><button data-action="settings" title="Settings"><i data-lucide="settings"></i></button><button data-action="full" title="Full screen"><i data-lucide="maximize"></i></button>
+    </header>
+    <section id="brand">
+      <h1>LONG<br><em>HAUL</em></h1>
+      <div class="subtitle">TRUCK SIMULATOR</div>
+      <nav>
+        <button class="gold" data-action="play"><i data-lucide="play"></i>Play now<i data-lucide="chevrons-right"></i></button>
+        <button data-action="drive"><i data-lucide="briefcase-business"></i>Deliveries<i data-lucide="chevron-right"></i></button>
+        <button data-action="convoy"><i data-lucide="users"></i>Convoy<small>ONLINE</small><i data-lucide="chevron-right"></i></button>
+        <button data-action="garage"><i data-lucide="warehouse"></i>Garage<i data-lucide="chevron-right"></i></button>
+      </nav>
+    </section>
+    <footer><button data-action="controls" title="Controls"><i data-lucide="keyboard"></i> Controls</button><button data-action="map"><i data-lucide="map"></i>Route map</button><div id="location"><i data-lucide="map-pin"></i><span></span></div><button data-action="prev" title="Previous location"><i data-lucide="chevron-left"></i></button><button data-action="next" title="Next location"><i data-lucide="chevron-right"></i></button></footer>
+  </main>
+  <section id="game" tabindex="-1" hidden>
+    <div id="cockpit" hidden>
+      <div id="mirror"></div>
+      <div id="cluster"><strong></strong><span></span><div><b></b></div></div>
+      <img id="wheel" src="/wheel.webp" alt="">
+    </div><div id="roster" hidden></div>
+    <div class="bar"><div id="job"></div><button data-action="map" title="Route map (M)"><i data-lucide="map"></i></button><button data-action="camera" title="Camera"><i data-lucide="camera"></i></button><button data-action="pause" title="Pause"><i data-lucide="pause"></i></button></div>
+    <div id="miniMap" data-action="map" title="Open route map"></div>
+    <div id="speed"></div><div id="hint"></div><div id="condition"></div>
+    <aside><button data-key="a">❮</button><button data-key="d">❯</button><button data-key="s">Brake</button><button data-key="w" class="gold">Gas</button></aside>
+  </section>
+  <dialog></dialog>
+  <script type="module" src="/main.js"></script>
+</body></html>
