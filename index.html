@@ -4,14 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
   <title>Long Haul • Truck Simulator</title>
+  <meta name="description" content="Long Haul is a standalone 3D truck-driving and fleet-management simulator for Android, Linux, Windows, and Web.">
+  <meta property="og:title" content="Long Haul • Truck Simulator">
+  <meta property="og:description" content="Long Haul is a standalone 3D truck-driving and fleet-management simulator for Android, Linux, Windows, and Web.">
+  <meta name="theme-color" content="#10141b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preload" href="/kenya.jpg" as="image">
 </head>
 <body>
+  <div id="gmpQuotaBanner" role="alert" hidden>
+    <span>Google Maps daily demo quota reached — switched GPS to offline/OpenStreetMap fallback. <a href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors" target="_blank" rel="noopener noreferrer">Quota details</a></span>
+    <button type="button" data-action="dismissQuota" aria-label="Dismiss banner"><i data-lucide="x"></i></button>
+  </div>
+  <div id="offlineBadge" hidden>Offline Mode • Cached assets active</div>
   <main id="home">
     <div id="landscape"></div>
     <header>
       <button id="profile" data-action="career" title="Career"><img src="/driver.jpg" alt=""><span><strong id="rank"></strong><small id="level"></small><progress id="xp" max="500"></progress></span></button>
-      <div id="cash"></div><button data-action="sound" title="Sound"></button><button data-action="settings" title="Settings"><i data-lucide="settings"></i></button><button data-action="full" title="Full screen"><i data-lucide="maximize"></i></button>
+      <div id="cash"></div><button id="installAppBtn" data-action="installApp" title="Install standalone app (Android / Linux / Windows)" hidden><i data-lucide="download"></i></button><button data-action="sound" title="Sound"></button><button data-action="settings" title="Settings"><i data-lucide="settings"></i></button><button data-action="full" title="Full screen"><i data-lucide="maximize"></i></button>
     </header>
     <section id="brand">
       <h1>LONG<br><em>HAUL</em></h1>
@@ -27,13 +41,58 @@
   </main>
   <section id="game" tabindex="-1" hidden>
     <div id="cockpit" hidden>
-      <div id="mirror"></div>
       <div id="cluster"><strong></strong><span></span><div><b></b></div></div>
       <img id="wheel" src="/wheel.webp" alt="">
-    </div><div id="roster" hidden></div>
-    <div class="bar"><div id="job"></div><button data-action="map" title="Route map (M)"><i data-lucide="map"></i></button><button data-action="camera" title="Camera"><i data-lucide="camera"></i></button><button data-action="pause" title="Pause"><i data-lucide="pause"></i></button></div>
-    <div id="miniMap" data-action="map" title="Open route map"></div>
-    <div id="speed"></div><div id="hint"></div><div id="condition"></div>
+    </div>
+    <div id="virtualMirror" hidden>
+      <div class="vm-title">F2 REAR MIRROR</div>
+      <div id="mirror"></div>
+    </div>
+    <div id="roster" hidden></div>
+    <div class="bar">
+      <div id="job"></div>
+      <button data-action="mirrors" title="Virtual Mirror (F2)"><i data-lucide="columns-2"></i></button>
+      <button data-action="radio" title="Cockpit Radio (N / [ ])"><i data-lucide="radio"></i></button>
+      <button data-action="lights" title="Headlights (L)"><i data-lucide="lightbulb"></i></button>
+      <button data-action="beacons" title="Roof Hazard Beacons (O)"><i data-lucide="triangle-alert"></i></button>
+      <button data-action="time" title="Time of day (T)"><i data-lucide="sun"></i></button>
+      <button data-action="weather" title="Rain / Weather (B)"><i data-lucide="cloud-rain"></i></button>
+      <button data-action="horn" title="Air horn (H)"><i data-lucide="volume-2"></i></button>
+      <button data-action="map" title="World map (M)"><i data-lucide="map"></i></button>
+      <button data-action="camera" title="Camera (C)"><i data-lucide="camera"></i></button>
+      <button data-action="pause" title="Pause (Esc)"><i data-lucide="pause"></i></button>
+    </div>
+    <div id="radioDeck" hidden></div>
+    <div id="hint"></div>
+    <div id="routeAdvisor">
+      <div class="ra-top">
+        <div class="ra-gear" id="raGear">A1</div>
+        <div class="ra-speed"><strong id="raSpeed">0</strong><small id="raUnit">KM/H</small></div>
+        <div class="ra-limit" id="raLimit" title="Speed limit">80</div>
+        <div class="ra-badges">
+          <span id="raLight">LGT</span>
+          <span id="raBeacon">BCN</span>
+          <span id="raRet">RET</span>
+          <span id="raCruise">CRU</span>
+        </div>
+      </div>
+      <div class="ra-body">
+        <div id="miniMap" data-action="map" title="Open full route map (M)"></div>
+        <div id="raInfoPane" hidden></div>
+      </div>
+      <div id="raAlert" hidden></div>
+      <div class="ra-meta">
+        <div class="ra-fuel"><span>FUEL</span><div class="ra-bar"><i id="raFuelBar"></i></div><b id="raFuelText">100%</b></div>
+        <div class="ra-eta" id="raEta">ETA --:--</div>
+      </div>
+      <div class="ra-tabs">
+        <button type="button" data-action="raTab_gps" class="active"><i data-lucide="navigation"></i>F5 GPS</button>
+        <button type="button" data-action="raTab_job"><i data-lucide="package"></i>F6 Job</button>
+        <button type="button" data-action="raTab_truck"><i data-lucide="wrench"></i>F7 Truck</button>
+      </div>
+    </div>
+    <div id="speed" hidden></div>
+    <div id="statusStack" hidden><div id="condition"></div><div id="telemetry"></div></div>
     <aside><button data-key="a">❮</button><button data-key="d">❯</button><button data-key="s">Brake</button><button data-key="w" class="gold">Gas</button></aside>
   </section>
   <dialog></dialog>

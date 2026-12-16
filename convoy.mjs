@@ -2,10 +2,11 @@ import { WebSocketServer } from 'ws'
 import { routes } from './routes.mjs'
 
 export function installConvoy(server){
+  if(!server?.httpServer)return
   const rooms=new Map()
   const sockets=new WebSocketServer({noServer:true,maxPayload:512})
   server.httpServer.on('upgrade',(request,socket,head)=>{
-    if(request.url!=='/convoy')return
+    if(request.url?.split('?')[0]!=='/convoy')return
     sockets.handleUpgrade(request,socket,head,client=>{
       let room,code,driver
       client.on('error',()=>client.terminate())

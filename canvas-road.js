@@ -100,7 +100,7 @@ export function canvasRoad({game,sky,curve,slope,sideOfRoad,finish,free,traffic,
     }
     for(const auto of traffic){
       const depth=(auto.position-distance)*sign+offset
-      const side=(auto.velocity<0?-1:1)*sideOfRoad*2.5*sign
+      const side=(auto.lane??(auto.velocity<0?-1:1)*sideOfRoad*2.5)*sign
       objects.push({depth,side,type:auto.velocity*sign<0?'car':'truck'})
     }
     for(const peer of peers.values())if(peer.rig.visible)objects.push({depth:(peer.at-distance)*sign+offset,side:peer.offset*sign,type:'truck'})
